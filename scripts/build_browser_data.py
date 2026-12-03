@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Extract token data from all annotator_review*.xlsx files into webapp/data.json.
+"""Extract token data from all annotator_review*.xlsx files into docs/data.json.
 
 Reads every sheet (one per article) of every annotator_review*.xlsx workbook in
 the repo root and flattens the idx/cirill/translit/ner_tag/ner_gloss columns
 (the machine-suggested annotation) into a single JSON file the browser QA tool
-(webapp/) can fetch directly, without needing a server-side xlsx parser.
+(docs/) can fetch directly, without needing a server-side xlsx parser.
 
 Stdlib only, same approach as build_annotator_review.py: unzip the OOXML
 container and read the worksheet XML with xml.etree.
@@ -17,7 +17,7 @@ from xml.etree import ElementTree
 
 REPO_ROOT = __file__.rsplit("/scripts/", 1)[0]
 XLSX_GLOB = f"{REPO_ROOT}/annotator_review*.xlsx"
-OUTPUT_PATH = f"{REPO_ROOT}/webapp/data.json"
+OUTPUT_PATH = f"{REPO_ROOT}/docs/data.json"
 
 NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 COLS = ["idx", "cirill", "translit", "ner_tag", "ner_gloss"]
