@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<title>Hanti NER annotáció ellenőrzés</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Hanti NER annotáció ellenőrzés</h1>
+  <div id="global-progress" class="progress-bar" title="globális haladás"></div>
+  <div class="export-buttons">
+    <button id="export-json">Export JSON</button>
+    <button id="export-tsv">Export TSV</button>
+    <button id="reset-article" title="a kiválasztott cikk összes javításának törlése">Cikk visszaállítása</button>
+  </div>
+</header>
+
+<div id="app">
+  <aside id="article-list"></aside>
+  <main id="article-view">
+    <p class="hint">Válassz egy cikket a bal oldali listából.</p>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
