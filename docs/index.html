@@ -12,9 +12,26 @@
   <div class="export-buttons">
     <button id="export-json">Export JSON</button>
     <button id="export-tsv">Export TSV</button>
-    <button id="reset-article" title="a kiválasztott cikk összes javításának törlése">Cikk visszaállítása</button>
+    <button id="reset-article" title="a kiválasztott cikk összes kiértékelésének törlése">Cikk visszaállítása</button>
+    <button id="submit-github" title="a kiválasztott cikk beküldése GitHub pull requestként">Küldés PR-ként</button>
+    <button id="github-settings-btn" title="GitHub token beállítása">GitHub beállítások</button>
   </div>
+  <span id="submit-status" class="submit-status"></span>
 </header>
+
+<div id="github-settings-panel" hidden>
+  <p>
+    A beküldéshez egy <em>fine-grained personal access token</em> szükséges, amely
+    csak erre a repóra (<code>sarossyb/hanti_check</code>) van korlátozva, és
+    <strong>Contents</strong> + <strong>Pull requests</strong> read&amp;write
+    jogosultsággal rendelkezik. A token csak ebben a böngészőben,
+    <code>localStorage</code>-ban tárolódik, sehova máshova nem kerül továbbításra
+    az api.github.com API-n kívül.
+  </p>
+  <input id="gh-token-input" type="password" placeholder="github_pat_..." autocomplete="off">
+  <button id="gh-token-save">Mentés</button>
+  <button id="gh-token-clear">Törlés</button>
+</div>
 
 <div id="app">
   <aside id="article-list"></aside>

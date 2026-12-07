@@ -33,8 +33,8 @@ header h1 {
   min-width: 160px;
 }
 .progress-bar .seg { height: 100%; }
-.progress-bar .seg.approved { background: #3ab54a; }
-.progress-bar .seg.corrected { background: #f2a73a; }
+.progress-bar .seg.done { background: #3ab54a; }
+.progress-bar .seg.partial { background: #f2a73a; }
 .progress-bar .seg.untouched { background: #555; }
 
 .export-buttons { display: flex; gap: 0.5rem; }
@@ -50,6 +50,33 @@ header h1 {
 .export-buttons button:hover { background: #2f5a87; }
 #reset-article { background: #a53a3a; }
 #reset-article:hover { background: #872f2f; }
+#submit-github { background: #2f8f4e; }
+#submit-github:hover { background: #26753f; }
+#submit-github:disabled { background: #6b9e7c; cursor: wait; }
+
+.submit-status {
+  font-size: 0.8rem;
+  color: #ddd;
+  max-width: 320px;
+  word-break: break-all;
+}
+.submit-status.success { color: #8ff0a4; }
+.submit-status.error { color: #ff9b9b; }
+
+#github-settings-panel {
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+  padding: 0.8rem 1rem;
+  font-size: 0.85rem;
+  color: #333;
+}
+#github-settings-panel p { margin: 0 0 0.6rem; max-width: 70ch; }
+#gh-token-input {
+  width: 320px;
+  max-width: 100%;
+  padding: 0.3rem 0.5rem;
+  font-family: monospace;
+}
 
 #app {
   display: flex;
@@ -81,8 +108,8 @@ header h1 {
   background: #ddd;
   margin-top: 3px;
 }
-.article-item .mini-progress .seg.approved { background: #3ab54a; }
-.article-item .mini-progress .seg.corrected { background: #f2a73a; }
+.article-item .mini-progress .seg.done { background: #3ab54a; }
+.article-item .mini-progress .seg.partial { background: #f2a73a; }
 .article-item .mini-progress .seg.untouched { background: #ccc; }
 
 #article-view {
@@ -116,32 +143,18 @@ table.tokens th {
   top: 0;
 }
 
-tr.status-approved { background: #eefbf0; }
-tr.status-corrected { background: #fff8ec; }
+tr.status-done { background: #eefbf0; }
+tr.status-partial { background: #fff8ec; }
 tr.status-untouched { background: #fff; }
 
-.tag-select { width: 95px; }
-.gloss-box {
+.eval-select { width: 85px; }
+.comment-box {
   width: 100%;
   min-width: 180px;
   min-height: 2.2em;
   resize: vertical;
   font-family: inherit;
   font-size: 0.85rem;
-}
-
-.approve-btn {
-  border: 1px solid #3ab54a;
-  background: #fff;
-  color: #3ab54a;
-  border-radius: 4px;
-  cursor: pointer;
-  padding: 0.15rem 0.5rem;
-  font-size: 0.9rem;
-}
-.approve-btn.active {
-  background: #3ab54a;
-  color: #fff;
 }
 
 .idx-col { color: #999; font-size: 0.8rem; }
